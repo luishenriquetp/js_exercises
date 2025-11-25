@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0; 
+    }
+html { 
+  height: 100%; 
+    }
+#box {
+  background-color: #ECDC49; 
+  width: 100%; 
+  min-height: 100%; 
+  margin: auto; 
+    }
+#title { 
+  color: #000; 
+  text-align: center; 
+  font-size: 150px; 
+  font-family: Roboto; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  line-height:0.3;
+    }
+
+  </style>
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<div id="box">
+  <div id="title"><p>JS<br><span style="font-size:20px;margin:0px;line-height:0.03;">Look to Console!</span></p></div>
+  </div>
+</body>
+</html>
+
+<script>
+  
+//Consider the following code. What will the output be, and why?
+
+(function () {
+    try {
+        throw new Error();
+    } catch (x) {
+        var x = 1, y = 2;
+        console.log(x);
+    }
+    console.log(x);
+    console.log(y);
+})();
+
+//1
+//undefined
+//2
+
+//var statements are hoisted (without their value initialization) to the top of the global or function scope it belongs to, even when it’s inside a with or catch block. However, the error’s identifier is only visible inside the catch block. It is equivalent to:
+
+(function () {
+    var x, y; // outer and hoisted
+    try {
+        throw new Error();
+    } catch (x /* inner */) {
+        x = 1; // inner x, not the outer one
+        y = 2; // there is only one y, which is in the outer scope
+        console.log(x /* inner */);
+    }
+    console.log(x);
+    console.log(y);
+})();
+
+</script>

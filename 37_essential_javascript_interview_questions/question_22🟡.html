@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0; 
+    }
+html { 
+  height: 100%; 
+    }
+#box {
+  background-color: #ECDC49; 
+  width: 100%; 
+  min-height: 100%; 
+  margin: auto; 
+    }
+#title { 
+  color: #000; 
+  text-align: center; 
+  font-size: 150px; 
+  font-family: Roboto; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  line-height:0.3;
+    }
+
+  </style>
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<div id="box">
+  <div id="title"><p>JS<br><span style="font-size:20px;margin:0px;line-height:0.03;">Look to Console!</span></p></div>
+  </div>
+</body>
+</html>
+
+<script>
+
+//What will the following code output to the console and why:
+
+var hero = {
+    _name: 'John Doe',
+    getSecretIdentity: function (){
+        return this._name;
+    }
+};
+
+var stoleSecretIdentity = hero.getSecretIdentity;
+
+console.log(stoleSecretIdentity());
+console.log(hero.getSecretIdentity());
+  
+//What is the issue with this code and how can it be fixed.
+
+//The code will output:
+
+//undefined
+//John Doe
+  
+//The first console.log prints undefined because we are extracting the method from the hero object, so stoleSecretIdentity() is being invoked in the global context (i.e., the window object) where the _name property does not exist.
+
+//One way to fix the stoleSecretIdentity() function is as follows:
+
+var stoleSecretIdentity = hero.getSecretIdentity.bind(hero);
+
+</script>

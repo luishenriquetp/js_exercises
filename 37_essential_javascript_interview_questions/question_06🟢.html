@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0; 
+    }
+html { 
+  height: 100%; 
+    }
+#box {
+  background-color: #ECDC49; 
+  width: 100%; 
+  min-height: 100%; 
+  margin: auto; 
+    }
+#title { 
+  color: #000; 
+  text-align: center; 
+  font-size: 150px; 
+  font-family: Roboto; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  line-height:0.3;
+    }
+
+  </style>
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<div id="box">
+  <div id="title"><p>JS<br><span style="font-size:20px;margin:0px;line-height:0.03;">Look to Console!</span></p></div>
+  </div>
+</body>
+</html>
+<script>
+  
+// Consider the two functions below. Will they both return the same thing? Why or why not?
+  
+  function foo1()
+{
+  return {
+      bar: "hello"
+  };
+}
+
+function foo2()
+{
+  return
+  {
+      bar: "hello"
+  };
+}
+  
+//Not only is this surprising, but what makes this particularly gnarly is that foo2() returns undefined without any error being thrown.
+
+//The reason for this has to do with the fact that semicolons are technically optional in JavaScript (although omitting them is generally really bad form). As a result, when the line containing the return statement (with nothing else on the line) is encountered in foo2(), a semicolon is automatically inserted immediately after the return statement.
+
+// No error is thrown since the remainder of the code is perfectly valid, even though it doesn’t ever get invoked or do anything (it is simply an unused code block that defines a property bar which is equal to the string "hello").
+
+// This behavior also argues for following the convention of placing an opening curly brace at the end of a line in JavaScript, rather than on the beginning of a new line. As shown here, this becomes more than just a stylistic preference in JavaScript.
+  
+</script>

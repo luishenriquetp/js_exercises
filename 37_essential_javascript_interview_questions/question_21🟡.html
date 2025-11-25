@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0; 
+    }
+html { 
+  height: 100%; 
+    }
+#box {
+  background-color: #ECDC49; 
+  width: 100%; 
+  min-height: 100%; 
+  margin: auto; 
+    }
+#title { 
+  color: #000; 
+  text-align: center; 
+  font-size: 150px; 
+  font-family: Roboto; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  line-height:0.3;
+    }
+
+  </style>
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<div id="box">
+  <div id="title"><p>JS<br><span style="font-size:20px;margin:0px;line-height:0.03;">Look to Console!</span></p></div>
+  </div>
+</body>
+</html>
+<script>
+  
+//Consider the code snippet below. What will the console output be and why?
+
+(function(x) {
+    return (
+      function(y) {
+        console.log(x);
+    })(2)
+})(1);
+
+//The output will be 1, even though the value of x is never set in the inner function. Here’s why:
+
+//As explained in our JavaScript Hiring Guide, a closure is a function, along with all variables or functions that were in-scope at the time that the closure was created. In JavaScript, a closure is implemented as an “inner function”; i.e., a function defined within the body of another function. An important feature of closures is that an inner function still has access to the outer function’s variables.
+
+//Therefore, in this example, since x is not defined in the inner function, the scope of the outer function is searched for a defined variable x, which is found to have a value of 1.
+</script>

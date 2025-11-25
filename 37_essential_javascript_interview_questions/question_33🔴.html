@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0; 
+    }
+html { 
+  height: 100%; 
+    }
+#box {
+  background-color: #ECDC49; 
+  width: 100%; 
+  min-height: 100%; 
+  margin: auto; 
+    }
+#title { 
+  color: #000; 
+  text-align: center; 
+  font-size: 150px; 
+  font-family: Roboto; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+  line-height:0.3;
+    }
+
+  </style>
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<div id="box">
+  <div id="title"><p>JS<br><span style="font-size:20px;margin:0px;line-height:0.03;">Look to Console!</span></p></div>
+  </div>
+</body>
+</html>
+
+<script>
+
+//What will be the output of the following code:
+
+for (var i = 0; i < 5; i++) {
+	setTimeout(function() { console.log(i); }, i * 1000 );
+}
+
+//Explain your answer. How could the use of closures help here?
+
+//The code sample shown will not display the values 0, 1, 2, 3, and 4 as might be expected; rather, it will display 5, 5, 5, 5, and 5.
+
+//The reason for this is that each function executed within the loop will be executed after the entire loop has completed and all will therefore reference the last value stored in i, which was 5.
+
+//Closures can be used to prevent this problem by creating a unique scope for each iteration, storing each unique value of the variable within its scope, as follows:
+
+for (var i = 0; i < 5; i++) {
+    (function(x) {
+        setTimeout(function() { console.log(x); }, x * 1000 );
+    })(i);
+}
+  
+//This will produce the presumably desired result of logging 0, 1, 2, 3, and 4 to the console.
+
+//In an ES2015 context, you can simply use let instead of var in the original code:
+
+for (let i = 0; i < 5; i++) {
+	setTimeout(function() { console.log(i); }, i * 1000 );
+}
+
+</script>                      

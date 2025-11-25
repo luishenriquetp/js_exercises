@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <style>
+        body { 
+          height: 100%; 
+          margin: 0; 
+          padding: 0; 
+        }
+    html { 
+      height: 100%; 
+        }
+    #box {
+      background-color: #ECDC49; 
+      width: 100%; 
+      min-height: 100%; 
+      margin: auto; 
+        }
+    #title { 
+      color: #000; 
+      text-align: center; 
+      font-size: 150px; 
+      font-family: Roboto; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      height: 100vh; 
+      line-height:0.3;
+        }
+    
+      </style>
+      <body>
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    
+    <div id="box">
+      <div id="title"><p>JS<br>
+        
+        <span style="font-size:20px;margin:0px;line-height:0.03;" id="help">Helpful notes will appear here</span><br>
+        <span style="font-size:20px;margin:0px;line-height:0.03;">E-mail: <input type="text" id="email" name="email"></span><br>
+    <span style="font-size:20px;margin:0px;line-height:0.03;">Name: <input type="text" id="name" name="name"></span><br>
+    <span style="font-size:20px;margin:0px;line-height:0.03;">Age: <input type="text" id="age" name="age"></span>
+    </p>
+    </div>
+      </div>
+    
+    
+  </body>
+</html>
+<script>
+  
+//Form types with Closur.  
+function showHelp(help) {
+  document.getElementById('help').innerHTML = help;
+}
+
+function makeHelpCallback(help) {
+  return function() {
+    showHelp(help);
+  };
+}
+
+function setupHelp() {
+  var helpText = [
+      {'id': 'email', 'help': 'Your e-mail address'},
+      {'id': 'name', 'help': 'Your full name'},
+      {'id': 'age', 'help': 'Your age (you must be over 16)'}
+    ];
+
+  for (var i = 0; i < helpText.length; i++) {
+    var item = helpText[i];
+    document.getElementById(item.id).onfocus = makeHelpCallback(item.help);
+  }
+}
+
+setupHelp();
+</script>

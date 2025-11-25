@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <style>
+    body { 
+      height: 100%; 
+      margin: 0; 
+      padding: 0; 
+    }
+html { 
+  height: 100%; 
+    }
+#box {
+  background-color: #ECDC49; 
+  width: 100%; 
+  min-height: 100%; 
+  margin: auto; 
+    }
+#title { 
+  color: #000; 
+  text-align: center; 
+  font-family: Roboto; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  height: 100vh; 
+    }
+
+  </style>
+  <body>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+
+<div id="box">
+  <div id="title">
+    
+    <p><span style="font-size:150px;">JS</span>
+      <br>
+      <span style="padding-bottom:30px;">Clique abaixo para aumentar ou diminuir a fonte deste parágrafo!</span>
+      <br>
+      <span><a style="font-size:14px;" href="#" id="size-12">12</a></span>
+      <span><a style="font-size:14px;" href="#" id="size-24">24</a></span>
+      <span><a style="font-size:14px;" href="#" id="size-32">32</a></span>
+      
+      </p></div>
+  </div>
+</body>
+</html>
+<script>
+
+// Font-size changer with Closure
+  function makeSizer(size) {
+  return function() {
+    document.body.style.fontSize = size + 'px';
+  };
+}
+
+var size12 = makeSizer(12);
+var size24 = makeSizer(24);
+var size32 = makeSizer(32);
+
+document.getElementById('size-12').onclick = size12;
+document.getElementById('size-24').onclick = size24;
+document.getElementById('size-32').onclick = size32;
+
+
+</script>
+
